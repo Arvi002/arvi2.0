@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title> Arvi | Portfolio</title>
+
+  <!-- Google Fonts: Space Grotesk for headings, Inter for body text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ===================== NAVIGATION ===================== -->
+  <header class="navbar" id="navbar">
+    <nav class="nav container">
+      <a href="#home" class="nav__logo">Arvi<span class="dot">.</span></a>
+
+      <!-- Nav links are injected dynamically by script.js -->
+      <ul class="nav__links" id="nav-links"></ul>
+
+      <!-- Mobile menu toggle -->
+      <button class="nav__toggle" id="nav-toggle" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Mobile Slideshow Container -->
+    <div class="slideshow-container" id="slideshow">
+      <!-- ===================== HERO SECTION ===================== -->
+      <section id="home" class="hero slideshow-slide">
+      <div class="hero__glow"></div>
+      <div class="container hero__inner">
+
+        <div class="hero__text">
+          <p class="hero__greeting">Hello, I'm</p>
+          <h1 class="hero__name">Arvi<span class="cursor">|</span></h1>
+          <p class="hero__role">BSIT Student &nbsp;|&nbsp; Future Web Developer</p>
+          <p class="hero__quote">“I enjoy creating websites and learning new technologies.”</p>
+          <div class="hero__actions">
+            <a href="#projects" class="btn btn--primary">View My Work</a>
+            <a href="#contact" class="btn btn--outline">Get In Touch</a>
+          </div>
+        </div>
+
+        <div class="hero__image">
+          <div class="hero__image-frame">
+            <!-- Profile image placeholder -->
+          <img src="images/profile.jpg" alt="Mark Arvi" class="hero__profile-img">
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================== ABOUT SECTION ===================== -->
+    <section id="about" class="about slideshow-slide">
+      <div class="container">
+        <p class="section__eyebrow">About</p>
+        <h2 class="section__title">A little about me</h2>
+
+        <div class="about__grid">
+          <div class="about__intro">
+            <p>
+              I am a 20-year-old third-year Information Technology student at Consolatrix College of Toledo City. I have a passion for web development, programming, and creating interactive websites and applications. I enjoy learning new technologies and continuously improving my coding skills through personal projects and hands-on practice. Outside of academics, I love playing football, exploring new games, and spending my free time playing Wuthering Waves (WuWa). I also enjoy watching football matches, keeping up with the latest technology trends, and challenging myself to become a better developer. My goal is to continue expanding my knowledge in software development and build innovative solutions that can make a positive impact.
+            </p>
+
+            <div class="about__block">
+              <h3>Education</h3>
+              <p>
+    <strong>Consolatrix College of Toledo City</strong><br>
+    Bachelor of Science in Information Technology (BSIT) — Currently studying web development, programming fundamentals, and systems design.
+</p>
+            </div>
+
+            <div class="about__block">
+              <h3>Interests</h3>
+              <p>Playing games, Web development, embedded systems (Arduino), UI/UX design, and learning new frameworks.</p>
+            </div>
+
+            <div class="about__block">
+              <h3>Goals</h3>
+              <p>To grow into a professional web developer, build meaningful digital products, and keep
+                learning throughout my career.</p>
+            </div>
+          </div>
+
+          <div class="about__skills">
+            <h3>Skills</h3>
+            <!-- Skill cards are generated dynamically from a JS array -->
+            <div id="skills-container" class="skills__grid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PROJECTS SECTION ===================== -->
+    <section id="projects" class="projects slideshow-slide">
+      <div class="container">
+        <p class="section__eyebrow">Portfolio</p>
+        <h2 class="section__title">Projects &amp; Hobbies</h2>
+        <p class="section__subtitle">A few things I've built and enjoyed working on.</p>
+
+        <!-- Project cards are generated dynamically with forEach() + createElement() -->
+        <div id="projects-container" class="projects__grid"></div>
+      </div>
+    </section>
+
+    <!-- ===================== CONTACT SECTION ===================== -->
+    <section id="contact" class="contact slideshow-slide">
+      <div class="container">
+        <p class="section__eyebrow">Contact</p>
+        <h2 class="section__title">Get In Touch</h2>
+        <p class="section__subtitle">Have a project in mind or just want to say hi? Feel free to reach out!</p>
+
+        <!-- Contact Info Grid (Email, Phone, Location, Socials) -->
+        <div class="contact__info-grid" id="contact-info-grid"></div>
+
+        <!-- Contact Form -->
+        <h3 class="contact__form-title">Send Me a Message</h3>
+        <form id="contact-form" class="contact__form" novalidate>
+          <div class="form__group">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Your full name" required />
+          </div>
+
+          <div class="form__group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required />
+          </div>
+
+          <div class="form__group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" placeholder="Tell me about your project..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn--primary btn--full">Send Message</button>
+
+          <!-- Success message is shown/hidden via JavaScript -->
+          <p id="form-success" class="form__success" role="status"></p>
+        </form>
+      </div>
+    </section>
+    </div>
+
+    <!-- Mobile Navigation Dots -->
+    <div class="slideshow-dots" id="slideshow-dots"></div>
+  </main>
+
+  <!-- ==== FOOTER ==== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p id="footer-copyright">© <span id="year"></span> Carmelotes. All Rights Reserved.</p>
+
+      <!-- > Social icons injected dynamically -->
+      <div id="social-container" class="footer__socials"></div>
+
+      <p class="footer__note">Made with HTML, CSS &amp; JavaScript</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
